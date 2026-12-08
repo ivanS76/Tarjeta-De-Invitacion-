@@ -32,6 +32,7 @@ body {
   overflow-x: hidden;
 }
 
+/* EFECTO DE PANTALLA */
 body::after {
   content: "";
   position: fixed;
@@ -71,6 +72,121 @@ body::after {
   }
 }
 
+/* =====================================
+   PANTALLA DE BIENVENIDA
+===================================== */
+
+.pantalla-bienvenida {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(ellipse at top, #0b1a33 0%, #05070d 75%);
+  transition: opacity .5s ease, visibility .5s ease;
+}
+
+.pantalla-bienvenida.oculta {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ventana-bienvenida {
+  width: 100%;
+  max-width: 420px;
+  background: #0d1424;
+  border: 2px solid var(--azul);
+  box-shadow: 0 0 0 4px #000, 0 0 30px rgba(0,229,255,.3);
+  text-align: center;
+}
+
+.bienvenida-cuerpo {
+  padding: 35px 22px;
+}
+
+.logo-bienvenida {
+  font-size: 3.5rem;
+  margin-bottom: 15px;
+  animation: parpadear 2.4s steps(2,start) infinite;
+}
+
+.bienvenida-cuerpo h1 {
+  color: var(--cian);
+  font-size: clamp(1.6rem, 7vw, 2.2rem);
+  margin-bottom: 12px;
+  text-shadow: 0 0 12px rgba(0,229,255,.6);
+}
+
+.bienvenida-cuerpo p {
+  color: var(--texto);
+  line-height: 1.7;
+  font-size: .95rem;
+  margin-bottom: 25px;
+}
+
+.bienvenida-cuerpo .subtitulo {
+  color: var(--amarillo);
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+.boton-abrir {
+  width: 100%;
+  padding: 18px 12px;
+  border: 2px solid #000;
+  background: var(--cian);
+  color: #000;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #000;
+  text-transform: uppercase;
+}
+
+.boton-abrir:active {
+  transform: translate(3px,3px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+/* CONTENIDO OCULTO HASTA ABRIR */
+.contenedor {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+
+body.abierta .contenedor {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* BOTÓN SUPERIOR DE MÚSICA */
+.boton-musica-superior {
+  display: none;
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 25;
+  padding: 11px 14px;
+  border: 2px solid #000;
+  background: var(--cian);
+  color: #000;
+  font-family: inherit;
+  font-size: .75rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #000;
+}
+
+body.abierta .boton-musica-superior {
+  display: block;
+}
+
+/* CONTENEDOR PRINCIPAL */
 .contenedor {
   position: relative;
   z-index: 1;
@@ -414,6 +530,15 @@ h1 {
   }
 }
 
+@media (max-width: 400px) {
+  .boton-musica-superior {
+    top: 8px;
+    right: 8px;
+    font-size: .68rem;
+    padding: 9px 10px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
@@ -425,9 +550,56 @@ h1 {
 
 <body>
 
-<audio id="musicaFondo" autoplay loop preload="auto">
+<audio id="musicaFondo" loop preload="auto">
   <source src="Club Misterio - BACKROOMS (Video Oficial).mp3" type="audio/mpeg">
 </audio>
+
+<!-- PANTALLA INICIAL -->
+<div class="pantalla-bienvenida" id="pantallaBienvenida">
+
+  <div class="ventana-bienvenida">
+
+    <div class="barra">
+      <span class="titulo-app">minimini.exe — bienvenida</span>
+      <div class="botones-ventana">
+        <span>_</span>
+        <span>□</span>
+        <span class="cerrar">×</span>
+      </div>
+    </div>
+
+    <div class="bienvenida-cuerpo">
+
+      <div class="logo-bienvenida">👾</div>
+
+      <h1>¡Hola! Estás invitado</h1>
+
+      <p>
+        Se ha detectado una fiesta especial.<br>
+        ¿Estás listo para celebrar los 7 años de Ian?
+      </p>
+
+      <p class="subtitulo">
+        🎶 toca el boton de la invitacion 🎶
+      </p>
+
+      <button class="boton-abrir" id="btnAbrirInvitacion" type="button">
+        ▶ ABRIR INVITACIÓN
+      </button>
+
+    </div>
+  </div>
+</div>
+
+<!-- BOTÓN SUPERIOR DE MÚSICA -->
+<button
+  class="boton-musica-superior"
+  id="btnMusicaSuperior"
+  type="button"
+  aria-label="Reproducir música"
+  aria-pressed="false">
+  ▶ MÚSICA
+</button>
 
 <div class="pixeles" id="pixeles"></div>
 
@@ -570,17 +742,22 @@ const FECHA_FIESTA = new Date("2026-12-19T12:00:00");
 const numeroWhatsApp = "5493876054438";
 
 // =====================================
-// MÚSICA DE FONDO
+// MÚSICA Y PANTALLA DE BIENVENIDA
 // =====================================
 
 const musicaFondo = document.getElementById("musicaFondo");
+
 const btnMusica = document.getElementById("btnMusica");
+const btnMusicaSuperior = document.getElementById("btnMusicaSuperior");
 
-let musicaIniciada = false;
+const btnAbrirInvitacion = document.getElementById("btnAbrirInvitacion");
+const pantallaBienvenida = document.getElementById("pantallaBienvenida");
 
-function actualizarBotonMusica() {
+function actualizarBotonesMusica() {
+
   const reproduciendo = !musicaFondo.paused;
 
+  // Botón inferior
   btnMusica.textContent = reproduciendo
     ? "⏸ PAUSAR MÚSICA"
     : "▶ REPRODUCIR MÚSICA";
@@ -589,48 +766,72 @@ function actualizarBotonMusica() {
     "aria-pressed",
     String(reproduciendo)
   );
+
+  // Botón superior
+  btnMusicaSuperior.textContent = reproduciendo
+    ? "⏸ PAUSAR"
+    : "▶ MÚSICA";
+
+  btnMusicaSuperior.setAttribute(
+    "aria-pressed",
+    String(reproduciendo)
+  );
 }
 
-// Iniciar música
-async function reproducirMusica() {
-  try {
-    await musicaFondo.play();
-    musicaIniciada = true;
-  } catch (error) {
-    console.log("El navegador requiere tocar la pantalla para reproducir música.");
+// Reproducir música
+function reproducirMusica() {
+
+  const intento = musicaFondo.play();
+
+  if (intento !== undefined) {
+    intento
+      .then(() => {
+        actualizarBotonesMusica();
+      })
+      .catch((error) => {
+        console.log("No se pudo iniciar la música:", error);
+        actualizarBotonesMusica();
+      });
   }
 
-  actualizarBotonMusica();
+  actualizarBotonesMusica();
 }
 
-// Botón para pausar o reproducir
-btnMusica.addEventListener("click", async () => {
+// Pausar o reproducir desde cualquiera de los botones
+function alternarMusica() {
 
   if (musicaFondo.paused) {
-    await reproducirMusica();
+    reproducirMusica();
   } else {
     musicaFondo.pause();
-    actualizarBotonMusica();
+    actualizarBotonesMusica();
   }
+}
+
+// Abrir invitación e iniciar música
+btnAbrirInvitacion.addEventListener("click", () => {
+
+  // Se intenta reproducir directamente desde el toque del usuario
+  reproducirMusica();
+
+  // Mostrar invitación
+  document.body.classList.add("abierta");
+  pantallaBienvenida.classList.add("oculta");
+
+  // Confeti al ingresar
+  lanzarConfeti(80);
 
 });
 
-// Intentar reproducir al abrir la invitación
-reproducirMusica();
+// Controles de música
+btnMusica.addEventListener("click", alternarMusica);
+btnMusicaSuperior.addEventListener("click", alternarMusica);
 
-// Si el navegador bloquea el autoplay,
-// iniciar música al primer toque en cualquier parte.
-document.addEventListener("pointerdown", async function iniciarConToque() {
+// Actualizar ambos botones si cambia el audio
+musicaFondo.addEventListener("play", actualizarBotonesMusica);
+musicaFondo.addEventListener("pause", actualizarBotonesMusica);
 
-  if (!musicaIniciada && musicaFondo.paused) {
-    await reproducirMusica();
-  }
-
-}, { once: true });
-
-// Mantener actualizado el botón
-musicaFondo.addEventListener("play", actualizarBotonMusica);
-musicaFondo.addEventListener("pause", actualizarBotonMusica);
+actualizarBotonesMusica();
 
 // =====================================
 // PÍXELES DE FONDO
@@ -647,6 +848,7 @@ const colores = [
 ];
 
 for (let i = 0; i < 16; i++) {
+
   const p = document.createElement("div");
 
   p.className = "pixel";
@@ -755,11 +957,6 @@ function confirmarAsistencia() {
 
 document.getElementById("btnConfirmar")
   .addEventListener("click", confirmarAsistencia);
-
-// CONFETI DE BIENVENIDA
-window.addEventListener("load", () => {
-  setTimeout(() => lanzarConfeti(50), 400);
-});
 
 </script>
 
