@@ -1,0 +1,732 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cumpleaños de Ian · minimini.exe</title>
+
+<style>
+:root {
+  --fondo: #05070d;
+  --azul: #1e90ff;
+  --cian: #00e5ff;
+  --rojo: #ff2d55;
+  --blanco: #f2f5ff;
+  --gris: #8a94b0;
+  --amarillo: #ffd23f;
+  --texto: #e6ecff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Courier New", Consolas, monospace;
+  color: var(--texto);
+  background: radial-gradient(ellipse at top, #0b1a33 0%, var(--fondo) 60%) fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.03) 0px,
+    rgba(255,255,255,0.03) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+.pixeles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.pixel {
+  position: absolute;
+  bottom: -40px;
+  width: 10px;
+  height: 10px;
+  background: var(--cian);
+  opacity: 0.5;
+  animation: subir linear infinite;
+}
+
+@keyframes subir {
+  to {
+    transform: translateY(-120vh) rotate(360deg);
+  }
+}
+
+.contenedor {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+  padding: 20px 16px 40px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.ventana {
+  width: 100%;
+  background: #0d1424;
+  border: 2px solid var(--azul);
+  box-shadow: 0 0 0 4px #000, 0 0 30px rgba(0,229,255,.25);
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg,#0a3d91,#1e90ff);
+  padding: 7px 10px;
+  font-size: .85rem;
+  font-weight: bold;
+  color: white;
+  gap: 8px;
+}
+
+.titulo-app {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.botones-ventana {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.botones-ventana span {
+  width: 18px;
+  height: 16px;
+  background: #c0c8dd;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .7rem;
+  border: 1px solid #000;
+}
+
+.botones-ventana .cerrar {
+  background: var(--rojo);
+  color: white;
+}
+
+.cuerpo {
+  padding: clamp(20px,6vw,34px) clamp(16px,5vw,30px);
+  text-align: center;
+}
+
+.etiqueta {
+  display: inline-block;
+  background: var(--rojo);
+  color: white;
+  font-weight: bold;
+  font-size: .9rem;
+  padding: 5px 12px;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  box-shadow: 3px 3px 0 #000;
+}
+
+h1 {
+  font-size: clamp(1.7rem,7.5vw,2.6rem);
+  line-height: 1.1;
+  color: var(--cian);
+  text-shadow: 0 0 12px rgba(0,229,255,.6);
+  margin-bottom: 6px;
+}
+
+.nombre {
+  font-size: clamp(3rem,16vw,5.5rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--blanco);
+  text-shadow: 4px 4px 0 var(--rojo);
+  animation: parpadear 2.4s steps(2,start) infinite;
+  display: inline-block;
+  margin-top: 6px;
+}
+
+@keyframes parpadear {
+  50% { opacity: .6; }
+}
+
+.edad {
+  margin: 16px auto 0;
+  width: 110px;
+  height: 110px;
+  background: #000;
+  border: 3px solid var(--amarillo);
+  color: var(--amarillo);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 18px rgba(255,210,63,.4);
+  transform: rotate(-4deg);
+}
+
+.edad strong {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.edad span {
+  font-size: .8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.mensaje {
+  margin-top: 18px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.mensaje strong {
+  color: var(--cian);
+}
+
+.detalles {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.detalle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  padding: 12px 14px;
+  background: #060a14;
+  border: 1px solid var(--azul);
+}
+
+.icono {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  background: #0d1f3d;
+  border: 2px solid var(--cian);
+}
+
+.detalle h3 {
+  font-size: .78rem;
+  color: var(--gris);
+  margin-bottom: 4px;
+}
+
+.detalle p {
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--blanco);
+}
+
+.mapa {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--cian);
+  font-size: .85rem;
+  font-weight: bold;
+  text-decoration: none;
+  border-bottom: 1px dashed var(--cian);
+}
+
+.cuenta {
+  margin-top: 22px;
+  background: #000;
+  border: 2px solid var(--rojo);
+  padding: 14px 10px;
+}
+
+.cuenta h3 {
+  font-size: .95rem;
+  margin-bottom: 10px;
+  color: var(--rojo);
+}
+
+.tiempo {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 8px;
+}
+
+.tiempo div {
+  background: #0d1424;
+  border: 1px solid #1e3a66;
+  padding: 8px 4px;
+}
+
+.tiempo strong {
+  display: block;
+  font-size: clamp(1.3rem,6vw,1.8rem);
+  color: var(--cian);
+}
+
+.tiempo span {
+  font-size: .7rem;
+  color: var(--gris);
+  text-transform: uppercase;
+}
+
+.acciones {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.boton {
+  display: block;
+  width: 100%;
+  border: 2px solid #000;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: clamp(.85rem,4vw,1rem);
+  font-weight: bold;
+  padding: 16px 12px;
+  color: #000;
+  background: var(--cian);
+  box-shadow: 4px 4px 0 #000;
+  transition: transform .08s, box-shadow .08s;
+  text-transform: uppercase;
+}
+
+.boton:active {
+  transform: translate(3px,3px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+.boton-whatsapp {
+  background: #25d366;
+  color: #052b15;
+  border-color: #000;
+  font-size: clamp(.85rem,3.8vw,1rem);
+}
+
+.confirmado {
+  display: none;
+  margin-top: 16px;
+  font-weight: bold;
+  color: var(--cian);
+  font-size: .95rem;
+  border: 1px dashed var(--cian);
+  padding: 12px;
+  text-align: left;
+  line-height: 1.6;
+}
+
+.confirmado.visible {
+  display: block;
+  animation: aparecer .4s;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.error-ventana {
+  width: 100%;
+  max-width: 320px;
+  background: #d4dcf0;
+  border: 2px solid #000;
+  color: #000;
+  box-shadow: 4px 4px 0 #000;
+}
+
+.error-ventana .barra {
+  background: var(--rojo);
+}
+
+.error-ventana .cuerpo {
+  padding: 14px;
+  font-size: .9rem;
+  text-align: left;
+}
+
+.botones-err {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 0 14px 14px;
+}
+
+.botones-err button {
+  font-family: inherit;
+  border: 2px solid #000;
+  background: #d4dcf0;
+  padding: 6px 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.confeti {
+  position: fixed;
+  top: -20px;
+  width: 10px;
+  height: 10px;
+  z-index: 5;
+  pointer-events: none;
+  animation: caer linear forwards;
+}
+
+@keyframes caer {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.pie {
+  font-size: .85rem;
+  color: var(--gris);
+  text-align: center;
+}
+
+@media (min-width:600px) {
+  .detalles {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .detalle {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musicaFondo" autoplay loop preload="auto">
+  <source src="Club Misterio - BACKROOMS (Video Oficial).mp3" type="audio/mpeg">
+</audio>
+
+<div class="pixeles" id="pixeles"></div>
+
+<main class="contenedor">
+
+<section class="ventana">
+
+<div class="barra">
+  <span class="titulo-app">minimini.exe — invitacion_ian</span>
+  <div class="botones-ventana">
+    <span>_</span>
+    <span>□</span>
+    <span class="cerrar">×</span>
+  </div>
+</div>
+
+<div class="cuerpo">
+
+<span class="etiqueta">⚠ Fiesta detectada ⚠</span>
+
+<h1>¡Estás invitado!</h1>
+
+<div class="nombre">Ian</div>
+
+<div class="edad">
+  <strong>7</strong>
+  <span>años</span>
+</div>
+
+<p class="mensaje">
+  ¡Hola! Te invito a celebrar mi
+  <strong>cumpleaños número 7</strong>
+  con juegos, música, pastel y muchas sorpresas.
+  Si no vienes, <strong>se ejecutará un error</strong>. 👾
+</p>
+
+<div class="detalles">
+
+  <div class="detalle">
+    <div class="icono">📅</div>
+    <div>
+      <h3>Fecha</h3>
+      <p>Sábado 19 de diciembre</p>
+    </div>
+  </div>
+
+  <div class="detalle">
+    <div class="icono">⏰</div>
+    <div>
+      <h3>Horario</h3>
+      <p>11:00 a 18:30 hs</p>
+    </div>
+  </div>
+
+  <div class="detalle">
+    <div class="icono">📍</div>
+    <div>
+      <h3>Ubicación</h3>
+      <p>¡Te esperamos!</p>
+      <a class="mapa"
+         href="https://maps.app.goo.gl/3bcWC9bab1Aexb5S9"
+         target="_blank"
+         rel="noopener noreferrer">
+        📍 Ver ubicación en Google Maps
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<div class="cuenta">
+  <h3>&gt; tiempo_restante.exe</h3>
+
+  <div class="tiempo">
+    <div><strong id="dias">0</strong><span>días</span></div>
+    <div><strong id="horas">0</strong><span>horas</span></div>
+    <div><strong id="minutos">0</strong><span>min</span></div>
+    <div><strong id="segundos">0</strong><span>seg</span></div>
+  </div>
+</div>
+
+<div class="acciones">
+
+  <button class="boton" id="btnMusica" type="button" aria-pressed="false">
+    ▶ ACTIVAR MÚSICA
+  </button>
+
+  <button class="boton boton-whatsapp" id="btnConfirmar" type="button">
+    📲 CONFIRMO ASISTENCIA AL CUMPLE DE IAN
+  </button>
+
+</div>
+
+<p class="confirmado" id="mensajeConfirmado">
+  &gt; asistencia_confirmada.exe<br>
+  &gt; ¡Gracias! Se abrió WhatsApp para enviar tu confirmación. 🥳
+</p>
+
+</div>
+</section>
+
+<div class="error-ventana">
+  <div class="barra">
+    <span class="titulo-app">Error</span>
+    <div class="botones-ventana">
+      <span class="cerrar">×</span>
+    </div>
+  </div>
+
+  <div class="cuerpo">
+    ¿Seguro que no vienes a la fiesta de Ian?
+  </div>
+
+  <div class="botones-err">
+    <button type="button" id="btnSi">¡Voy!</button>
+    <button type="button" id="btnNo">¡Claro!</button>
+  </div>
+</div>
+
+<p class="pie">Con cariño, Ian · mini mini.exe 👾</p>
+
+</main>
+
+<script>
+
+// FECHA Y HORA DE LA FIESTA
+const FECHA_FIESTA = new Date("2026-12-19T11:00:00");
+
+// TU NÚMERO DE WHATSAPP
+// Argentina: código 54 + 9 + número sin el 15
+const numeroWhatsApp = "5493876054438";
+
+// MÚSICA DE FONDO
+const musicaFondo = document.getElementById("musicaFondo");
+const btnMusica = document.getElementById("btnMusica");
+
+function actualizarBotonMusica() {
+  const reproduciendo = !musicaFondo.paused;
+  btnMusica.textContent = reproduciendo
+    ? "⏸ PAUSAR MÚSICA"
+    : "▶ ACTIVAR MÚSICA";
+  btnMusica.setAttribute("aria-pressed", String(reproduciendo));
+}
+
+btnMusica.addEventListener("click", async () => {
+  if (musicaFondo.paused) {
+    try {
+      await musicaFondo.play();
+    } catch (error) {
+      console.error("No se pudo reproducir la música de fondo.", error);
+    }
+  } else {
+    musicaFondo.pause();
+  }
+
+  actualizarBotonMusica();
+});
+
+musicaFondo.addEventListener("play", actualizarBotonMusica);
+musicaFondo.addEventListener("pause", actualizarBotonMusica);
+musicaFondo.play().catch(() => {
+  // La reproducción automática puede estar bloqueada hasta que el usuario interactúe.
+});
+
+// PÍXELES DE FONDO
+const contenedorPixeles = document.getElementById("pixeles");
+
+const colores = [
+  "#00e5ff",
+  "#1e90ff",
+  "#ff2d55",
+  "#ffd23f",
+  "#f2f5ff"
+];
+
+for (let i = 0; i < 16; i++) {
+  const p = document.createElement("div");
+
+  p.className = "pixel";
+  p.style.left = (Math.random() * 96) + "%";
+  p.style.background = colores[i % colores.length];
+  p.style.width = p.style.height = (6 + Math.random() * 10) + "px";
+  p.style.animationDuration = (12 + Math.random() * 12) + "s";
+  p.style.animationDelay = (-Math.random() * 20) + "s";
+
+  contenedorPixeles.appendChild(p);
+}
+
+// CUENTA REGRESIVA
+const el = {
+  dias: document.getElementById("dias"),
+  horas: document.getElementById("horas"),
+  minutos: document.getElementById("minutos"),
+  segundos: document.getElementById("segundos")
+};
+
+function actualizarCuenta() {
+
+  const diferencia = FECHA_FIESTA - new Date();
+
+  if (diferencia <= 0) {
+    el.dias.textContent = "0";
+    el.horas.textContent = "0";
+    el.minutos.textContent = "0";
+    el.segundos.textContent = "0";
+    return;
+  }
+
+  const s = Math.floor(diferencia / 1000);
+
+  el.dias.textContent = Math.floor(s / 86400);
+  el.horas.textContent = Math.floor((s % 86400) / 3600);
+  el.minutos.textContent = Math.floor((s % 3600) / 60);
+  el.segundos.textContent = s % 60;
+}
+
+actualizarCuenta();
+setInterval(actualizarCuenta, 1000);
+
+// CONFETI
+function lanzarConfeti(cantidad = 80) {
+
+  const formas = [
+    "#00e5ff",
+    "#ff2d55",
+    "#ffd23f",
+    "#1e90ff",
+    "#f2f5ff"
+  ];
+
+  for (let i = 0; i < cantidad; i++) {
+
+    const c = document.createElement("div");
+
+    c.className = "confeti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background = formas[
+      Math.floor(Math.random() * formas.length)
+    ];
+
+    c.style.borderRadius =
+      Math.random() > 0.7 ? "50%" : "0";
+
+    c.style.animationDuration =
+      (2 + Math.random() * 2.5) + "s";
+
+    c.style.animationDelay =
+      (Math.random() * 0.5) + "s";
+
+    document.body.appendChild(c);
+
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+
+// CONFIRMAR POR WHATSAPP
+function confirmarAsistencia() {
+
+  const mensaje =
+    "¡Hola! 🎉 Confirmo mi asistencia al cumpleaños de Ian. 👾🥳";
+
+  const enlace =
+    "https://wa.me/" + numeroWhatsApp +
+    "?text=" + encodeURIComponent(mensaje);
+
+  lanzarConfeti(100);
+
+  document.getElementById("mensajeConfirmado")
+    .classList.add("visible");
+
+  window.open(enlace, "_blank");
+}
+
+document.getElementById("btnConfirmar")
+  .addEventListener("click", confirmarAsistencia);
+
+document.getElementById("btnSi")
+  .addEventListener("click", confirmarAsistencia);
+
+document.getElementById("btnNo")
+  .addEventListener("click", confirmarAsistencia);
+
+// CONFETI DE BIENVENIDA
+window.addEventListener("load", () => {
+  setTimeout(() => lanzarConfeti(50), 400);
+});
+
+</script>
+
+</body>
+</html>
+```
