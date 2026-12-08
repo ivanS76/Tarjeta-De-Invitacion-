@@ -354,23 +354,30 @@ h1 {
   to { opacity: 1; }
 }
 
+
+
 .error-ventana {
   width: 100%;
   max-width: 320px;
-  background: #d4dcf0;
-  border: 2px solid #000;
-  color: #000;
-  box-shadow: 4px 4px 0 #000;
+  background: #111a2e;
+  border: 2px solid #a855f7;
+  color: #f2f5ff;
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.35),
+              4px 4px 0 #000;
 }
 
 .error-ventana .barra {
-  background: var(--rojo);
+  background: linear-gradient(90deg, #6d28d9, #2563eb);
+  color: #ffffff;
+  border-bottom: 1px solid #a855f7;
 }
 
 .error-ventana .cuerpo {
-  padding: 14px;
+  padding: 18px;
   font-size: .9rem;
-  text-align: left;
+  text-align: center;
+  line-height: 1.7;
+  color: #e6ecff;
 }
 
 .botones-err {
@@ -382,8 +389,9 @@ h1 {
 
 .botones-err button {
   font-family: inherit;
-  border: 2px solid #000;
-  background: #d4dcf0;
+  border: 1px solid #a855f7;
+  background: #1e293b;
+  color: #ffffff;
   padding: 6px 14px;
   font-weight: bold;
   cursor: pointer;
@@ -398,6 +406,7 @@ h1 {
   pointer-events: none;
   animation: caer linear forwards;
 }
+
 
 @keyframes caer {
   to {
@@ -468,7 +477,7 @@ h1 {
 
 <p class="mensaje">
   ¡Hola! 👾 Soy Ian y cumplo <strong>7 años</strong> 🎂<br>
-  Te invito a celebrar mi cumpleaños conmigo. 🥳<br><br>
+  Te invito a celebrar mi Cumpleaños. 🥳<br><br>
 
   <strong>🎈 Qué te espera</strong><br>
   🎮 Juegos<br>
@@ -501,7 +510,7 @@ h1 {
     <div class="icono">⏰</div>
     <div>
       <h3>Horario</h3>
-      <p>11:00 a 18:30 hs</p>
+      <p>11:00 a 19:00 hs</p>
     </div>
   </div>
 
@@ -552,23 +561,22 @@ h1 {
 </div>
 </section>
 
+
 <div class="error-ventana">
   <div class="barra">
-    <span class="titulo-app">Error</span>
+    <span class="titulo-app">Aviso importante</span>
     <div class="botones-ventana">
       <span class="cerrar">×</span>
     </div>
   </div>
 
   <div class="cuerpo">
-    ¿Seguro que no vienes a la fiesta de Ian?
-  </div>
-
-  <div class="botones-err">
-    <button type="button" id="btnSi">¡Voy!</button>
-    <button type="button" id="btnNo">¡Claro!</button>
+    ¡No te olvides de traer el equipo de mate! 🧉
+    <br>
+    ¡Vamos a matear y compartir un lindo momento!
   </div>
 </div>
+
 
 <p class="pie">Con cariño, Ian · mini mini.exe 👾</p>
 
