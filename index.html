@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -354,8 +355,7 @@ h1 {
   to { opacity: 1; }
 }
 
-
-
+/* AVISO IMPORTANTE */
 .error-ventana {
   width: 100%;
   max-width: 320px;
@@ -380,23 +380,6 @@ h1 {
   color: #e6ecff;
 }
 
-.botones-err {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  padding: 0 14px 14px;
-}
-
-.botones-err button {
-  font-family: inherit;
-  border: 1px solid #a855f7;
-  background: #1e293b;
-  color: #ffffff;
-  padding: 6px 14px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
 .confeti {
   position: fixed;
   top: -20px;
@@ -406,7 +389,6 @@ h1 {
   pointer-events: none;
   animation: caer linear forwards;
 }
-
 
 @keyframes caer {
   to {
@@ -495,7 +477,6 @@ h1 {
   🎉 ¡Te espero para pasar un día inolvidable! 🎈
 </p>
 
-
 <div class="detalles">
 
   <div class="detalle">
@@ -510,7 +491,7 @@ h1 {
     <div class="icono">⏰</div>
     <div>
       <h3>Horario</h3>
-      <p>11:00 a 19:00 hs</p>
+      <p>12:00 a 19:00 hs</p>
     </div>
   </div>
 
@@ -544,7 +525,7 @@ h1 {
 <div class="acciones">
 
   <button class="boton" id="btnMusica" type="button" aria-pressed="false">
-    ▶ ACTIVAR MÚSICA
+    ▶ REPRODUCIR MÚSICA
   </button>
 
   <button class="boton boton-whatsapp" id="btnConfirmar" type="button">
@@ -555,12 +536,11 @@ h1 {
 
 <p class="confirmado" id="mensajeConfirmado">
   &gt; asistencia_confirmada.exe<br>
-  &gt; ¡Gracias! Se abrió WhatsApp para enviar tu confirmación. 
+  &gt; ¡Gracias! Se abrió WhatsApp para enviar tu confirmación.
 </p>
 
 </div>
 </section>
-
 
 <div class="error-ventana">
   <div class="barra">
@@ -577,7 +557,6 @@ h1 {
   </div>
 </div>
 
-
 <p class="pie">Con cariño, Ian · mini mini.exe 👾</p>
 
 </main>
@@ -585,7 +564,8 @@ h1 {
 <script>
 
 // FECHA Y HORA DE LA FIESTA
-const FECHA_FIESTA = new Date("2026-12-19T11:00:00");
+// Sábado 19 de diciembre de 2026 a las 12:00
+const FECHA_FIESTA = new Date("2026-12-19T12:00:00");
 
 // TU NÚMERO DE WHATSAPP
 // Argentina: código 54 + 9 + número sin el 15
@@ -597,18 +577,24 @@ const btnMusica = document.getElementById("btnMusica");
 
 function actualizarBotonMusica() {
   const reproduciendo = !musicaFondo.paused;
+
   btnMusica.textContent = reproduciendo
     ? "⏸ PAUSAR MÚSICA"
-    : "▶ ACTIVAR MÚSICA";
-  btnMusica.setAttribute("aria-pressed", String(reproduciendo));
+    : "▶ REPRODUCIR MÚSICA";
+
+  btnMusica.setAttribute(
+    "aria-pressed",
+    String(reproduciendo)
+  );
 }
 
+// BOTÓN PARA PAUSAR Y REPRODUCIR
 btnMusica.addEventListener("click", async () => {
   if (musicaFondo.paused) {
     try {
       await musicaFondo.play();
     } catch (error) {
-      console.error("No se pudo reproducir la música de fondo.", error);
+      console.error("No se pudo reproducir la música.", error);
     }
   } else {
     musicaFondo.pause();
@@ -617,11 +603,17 @@ btnMusica.addEventListener("click", async () => {
   actualizarBotonMusica();
 });
 
+// ACTUALIZAR BOTÓN AUTOMÁTICAMENTE
 musicaFondo.addEventListener("play", actualizarBotonMusica);
 musicaFondo.addEventListener("pause", actualizarBotonMusica);
-musicaFondo.play().catch(() => {
-  // La reproducción automática puede estar bloqueada hasta que el usuario interactúe.
-});
+
+// INTENTAR REPRODUCIR AUTOMÁTICAMENTE
+musicaFondo.play()
+  .then(actualizarBotonMusica)
+  .catch(() => {
+    actualizarBotonMusica();
+    console.log("El navegador requiere una interacción para reproducir música.");
+  });
 
 // PÍXELES DE FONDO
 const contenedorPixeles = document.getElementById("pixeles");
@@ -733,12 +725,6 @@ function confirmarAsistencia() {
 }
 
 document.getElementById("btnConfirmar")
-  .addEventListener("click", confirmarAsistencia);
-
-document.getElementById("btnSi")
-  .addEventListener("click", confirmarAsistencia);
-
-document.getElementById("btnNo")
   .addEventListener("click", confirmarAsistencia);
 
 // CONFETI DE BIENVENIDA
