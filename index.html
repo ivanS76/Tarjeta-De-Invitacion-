@@ -564,16 +564,19 @@ h1 {
 <script>
 
 // FECHA Y HORA DE LA FIESTA
-// Sábado 19 de diciembre de 2026 a las 12:00
 const FECHA_FIESTA = new Date("2026-12-19T12:00:00");
 
 // TU NÚMERO DE WHATSAPP
-// Argentina: código 54 + 9 + número sin el 15
 const numeroWhatsApp = "5493876054438";
 
+// =====================================
 // MÚSICA DE FONDO
+// =====================================
+
 const musicaFondo = document.getElementById("musicaFondo");
 const btnMusica = document.getElementById("btnMusica");
+
+let musicaIniciada = false;
 
 function actualizarBotonMusica() {
   const reproduciendo = !musicaFondo.paused;
@@ -588,34 +591,51 @@ function actualizarBotonMusica() {
   );
 }
 
-// BOTÓN PARA PAUSAR Y REPRODUCIR
-btnMusica.addEventListener("click", async () => {
-  if (musicaFondo.paused) {
-    try {
-      await musicaFondo.play();
-    } catch (error) {
-      console.error("No se pudo reproducir la música.", error);
-    }
-  } else {
-    musicaFondo.pause();
+// Iniciar música
+async function reproducirMusica() {
+  try {
+    await musicaFondo.play();
+    musicaIniciada = true;
+  } catch (error) {
+    console.log("El navegador requiere tocar la pantalla para reproducir música.");
   }
 
   actualizarBotonMusica();
+}
+
+// Botón para pausar o reproducir
+btnMusica.addEventListener("click", async () => {
+
+  if (musicaFondo.paused) {
+    await reproducirMusica();
+  } else {
+    musicaFondo.pause();
+    actualizarBotonMusica();
+  }
+
 });
 
-// ACTUALIZAR BOTÓN AUTOMÁTICAMENTE
+// Intentar reproducir al abrir la invitación
+reproducirMusica();
+
+// Si el navegador bloquea el autoplay,
+// iniciar música al primer toque en cualquier parte.
+document.addEventListener("pointerdown", async function iniciarConToque() {
+
+  if (!musicaIniciada && musicaFondo.paused) {
+    await reproducirMusica();
+  }
+
+}, { once: true });
+
+// Mantener actualizado el botón
 musicaFondo.addEventListener("play", actualizarBotonMusica);
 musicaFondo.addEventListener("pause", actualizarBotonMusica);
 
-// INTENTAR REPRODUCIR AUTOMÁTICAMENTE
-musicaFondo.play()
-  .then(actualizarBotonMusica)
-  .catch(() => {
-    actualizarBotonMusica();
-    console.log("El navegador requiere una interacción para reproducir música.");
-  });
-
+// =====================================
 // PÍXELES DE FONDO
+// =====================================
+
 const contenedorPixeles = document.getElementById("pixeles");
 
 const colores = [
@@ -639,7 +659,10 @@ for (let i = 0; i < 16; i++) {
   contenedorPixeles.appendChild(p);
 }
 
+// =====================================
 // CUENTA REGRESIVA
+// =====================================
+
 const el = {
   dias: document.getElementById("dias"),
   horas: document.getElementById("horas"),
@@ -670,7 +693,10 @@ function actualizarCuenta() {
 actualizarCuenta();
 setInterval(actualizarCuenta, 1000);
 
+// =====================================
 // CONFETI
+// =====================================
+
 function lanzarConfeti(cantidad = 80) {
 
   const formas = [
@@ -706,7 +732,10 @@ function lanzarConfeti(cantidad = 80) {
   }
 }
 
+// =====================================
 // CONFIRMAR POR WHATSAPP
+// =====================================
+
 function confirmarAsistencia() {
 
   const mensaje =
